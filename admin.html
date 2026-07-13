@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Nowfal EFX</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background-color: #f4f7f6; color: #333; overflow-x: hidden; }
+        a { text-decoration: none; color: inherit; }
+
+        .marquee-container { width: 100%; overflow: hidden; background: #111; color: #fff; padding: 8px 0; white-space: nowrap; position: relative; display: flex; align-items: center; }
+        .marquee-content { display: inline-block; font-size: 13px; font-weight: 400; letter-spacing: 1px; padding-left: 100%; animation: scrollBanner 20s linear infinite; }
+        .highlight-text { color: #00d2ff; font-weight: 600; }
+        @keyframes scrollBanner { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+
+        .admin-header { background: #111; color: #fff; padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .admin-header .logo { font-size: 20px; font-weight: 700; letter-spacing: 1px; }
+        .admin-header a { color: #00d2ff; font-size: 14px; font-weight: 500; border: 1px solid #00d2ff; padding: 6px 15px; border-radius: 20px; transition: 0.3s; }
+        .admin-header a:hover { background: #00d2ff; color: #111; }
+
+        .admin-container { max-width: 1100px; margin: 40px auto; padding: 0 20px; }
+
+        .upload-card { background: #fff; padding: 30px; border-radius: 16px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); max-width: 500px; margin: 0 auto 40px; border: 1px solid #eee; }
+        .upload-card h2 { text-align: center; margin-bottom: 25px; color: #111; font-size: 22px; }
+        .form-group { margin-bottom: 15px; }
+        .form-group input, .form-group textarea { width: 100%; display: block; padding: 12px 15px; border: 1px solid #ddd; border-radius: 8px; outline: none; font-size: 14px; background: #fafafa; transition: 0.3s; }
+        .form-group input:focus, .form-group textarea:focus { border-color: #111; background: #fff; }
+        .btn-upload { width: 100%; padding: 14px; background: #111; color: #fff; border: none; border-radius: 8px; font-weight: 600; font-size: 15px; cursor: pointer; transition: 0.3s; margin-top: 10px; }
+        .btn-upload:hover { background: #333; transform: translateY(-2px); }
+
+        .admin-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+        .admin-card { background: #fff; padding: 15px; border-radius: 12px; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.03); border: 1px solid #eee; }
+        .admin-card img { width: 100%; height: 160px; object-fit: cover; border-radius: 8px; margin-bottom: 10px; }
+        .admin-card h3 { font-size: 15px; margin-bottom: 5px; }
+        .admin-card p { font-size: 14px; color: #666; font-weight: 600; margin-bottom: 10px; }
+        
+        .btn-group { display: flex; gap: 10px; }
+        .btn-edit { flex: 1; padding: 8px; background: #e0e0e0; border: none; border-radius: 6px; cursor: pointer; font-weight: 500; font-size: 13px; }
+        .btn-delete { flex: 1; padding: 8px; background: #ff3b30; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-weight: 500; font-size: 13px; }
+
+        .edit-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); z-index: 1000; justify-content: center; align-items: center; }
+        .edit-modal.active { display: flex; }
+        .edit-content { background: #fff; padding: 30px; border-radius: 16px; max-width: 450px; width: 90%; position: relative; box-shadow: 0 20px 50px rgba(0,0,0,0.15); }
+        .close-btn { position: absolute; right: 20px; top: 15px; font-size: 24px; cursor: pointer; color: #888; }
+        
+        .toast-popup { visibility: hidden; min-width: 250px; background: #111; color: #fff; text-align: center; border-radius: 8px; padding: 15px; position: fixed; z-index: 2000; left: 50%; bottom: 30px; transform: translate(-50%, 20px); opacity: 0; transition: 0.3s; font-size: 14px; }
+        .toast-popup.show { visibility: visible; opacity: 1; transform: translate(-50%, 0); }
+    </style>
+</head>
+<body>
+
+    <div class="marquee-container">
+        <div class="marquee-content">
+            ⚡ Welcome to Nowfal EFX — Premium Store | <span class="highlight-text">This website maded from skedz.dev</span> ⚡
+        </div>
+    </div>
+
+    <header class="admin-header">
+        <div class="logo">NOWFAL EFX <span style="color: #ff3b30; font-size: 14px;">[ ADMIN ]</span></div>
+        <a href="index.html">← Back to Store</a>
+    </header>
+
+    <div class="admin-container">
+        <div class="upload-card">
+            <h2>Upload New Product</h2>
+            <div class="form-group"><input type="text" id="p-name" placeholder="Product Name" required></div>
+            <div class="form-group"><input type="number" id="p-price" placeholder="Price (₹)" required></div>
+            <div class="form-group"><textarea id="p-desc" placeholder="Product Description" rows="3"></textarea></div>
+            <div class="form-group"><input type="url" id="p-img" placeholder="Image URL (Direct Link)" required></div>
+            <button class="btn-upload" id="upload-btn">Add Product</button>
+        </div>
+
+        <hr style="border: none; border-top: 1px solid #ddd; margin: 40px 0;">
+
+        <h2 style="text-align: center; margin-bottom: 30px;">Manage Products</h2>
+        <div class="admin-grid" id="admin-product-list"></div>
+    </div>
+
+    <div class="edit-modal" id="edit-modal">
+        <div class="edit-content">
+            <span class="close-btn" id="close-edit">&times;</span>
+            <h3 style="margin-bottom: 20px; text-align: center;">Edit Product</h3>
+            <input type="hidden" id="edit-id">
+            <div class="form-group"><input type="text" id="edit-name" placeholder="Product Name"></div>
+            <div class="form-group"><input type="number" id="edit-price" placeholder="Price (₹)"></div>
+            <div class="form-group"><textarea id="edit-desc" placeholder="Product Description" rows="3"></textarea></div>
+            <div class="form-group"><input type="url" id="edit-img" placeholder="Image URL"></div>
+            <button class="btn-upload" id="save-edit-btn">Save Changes</button>
+        </div>
+    </div>
+
+    <div id="toast" class="toast-popup">Action Successful!</div>
+
+    <script type="module">
+        import { db, collection, addDoc, getDocs, doc, updateDoc, deleteDoc } from './data.js';
+
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            toast.innerText = message;
+            toast.classList.add("show");
+            setTimeout(() => { toast.classList.remove("show"); }, 3000);
+        }
+
+        const adminList = document.getElementById("admin-product-list");
+        const editModal = document.getElementById("edit-modal");
+
+        async function loadAdminProducts() {
+            adminList.innerHTML = "<p style='text-align:center; grid-column:1/-1;'>Loading products...</p>";
+            try {
+                const snapshot = await getDocs(collection(db, "products"));
+                adminList.innerHTML = "";
+                if(snapshot.empty) { adminList.innerHTML = "<p style='text-align:center; grid-column:1/-1;'>No products found.</p>"; return; }
+
+                snapshot.forEach((firebaseDoc) => {
+                    let data = firebaseDoc.data();
+                    let id = firebaseDoc.id;
+                    adminList.innerHTML += `
+                        <div class="admin-card">
+                            <img src="${data.image}" alt="Product Image">
+                            <h3>${data.name}</h3>
+                            <p>₹${data.price}</p>
+                            <div class="btn-group">
+                                <button class="btn-edit" onclick="openEdit('${id}', '${data.name}', ${data.price}, '${data.description.replace(/'/g, "\\'")}', '${data.image}')">Edit</button>
+                                <button class="btn-delete" onclick="deleteProduct('${id}')">Delete</button>
+                            </div>
+                        </div>
+                    `;
+                });
+            } catch (error) { showToast("Error loading: " + error.message); }
+        }
+
+        // ADD PRODUCT (URL)
+        document.getElementById('upload-btn').addEventListener('click', async () => {
+            const name = document.getElementById('p-name').value;
+            const price = document.getElementById('p-price').value;
+            const desc = document.getElementById('p-desc').value;
+            const img = document.getElementById('p-img').value;
+            const btn = document.getElementById('upload-btn');
+            
+            if(name && price && img) {
+                btn.innerText = "Saving Data...";
+                try {
+                    await addDoc(collection(db, "products"), {
+                        name: name, price: Number(price), description: desc, image: img 
+                    });
+                    showToast("Product added successfully!");
+                    document.getElementById('p-name').value = '';
+                    document.getElementById('p-price').value = '';
+                    document.getElementById('p-desc').value = '';
+                    document.getElementById('p-img').value = '';
+                    loadAdminProducts();
+                } catch (e) {
+                    showToast("Firebase Error: " + e.message);
+                } finally { btn.innerText = "Add Product"; }
+            } else { showToast("Please fill all fields!"); }
+        });
+
+        // DELETE PRODUCT
+        window.deleteProduct = async (id) => {
+            try { await deleteDoc(doc(db, "products", id)); showToast("Product deleted!"); loadAdminProducts(); } 
+            catch (error) { showToast("Delete failed!"); }
+        };
+
+        // EDIT OPEN
+        window.openEdit = (id, name, price, desc, imgUrl) => {
+            document.getElementById("edit-id").value = id;
+            document.getElementById("edit-name").value = name;
+            document.getElementById("edit-price").value = price;
+            document.getElementById("edit-desc").value = desc;
+            document.getElementById("edit-img").value = imgUrl;
+            editModal.classList.add("active");
+        };
+        document.getElementById("close-edit").onclick = () => { editModal.classList.remove("active"); };
+
+        // SAVE EDIT
+        document.getElementById('save-edit-btn').onclick = async () => {
+            const id = document.getElementById("edit-id").value;
+            const name = document.getElementById("edit-name").value;
+            const price = document.getElementById("edit-price").value;
+            const desc = document.getElementById("edit-desc").value;
+            const img = document.getElementById("edit-img").value;
+
+            if(id && name && price && img) {
+                document.getElementById('save-edit-btn').innerText = "Saving...";
+                try {
+                    await updateDoc(doc(db, "products", id), {
+                        name: name, price: Number(price), description: desc, image: img
+                    });
+                    showToast("Product updated!");
+                    editModal.classList.remove("active");
+                    loadAdminProducts();
+                } catch (error) { showToast("Update failed!"); } 
+                finally { document.getElementById('save-edit-btn').innerText = "Save Changes"; }
+            }
+        };
+
+        loadAdminProducts();
+    </script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Nowfal EFX</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background-color: #f8f9fa; color: #111; overflow-x: hidden; display: flex; flex-direction: column; min-height: 100vh; }
+        a { text-decoration: none; color: inherit; }
+        
+        /* Banner */
+        .marquee-container { width: 100%; overflow: hidden; background: #111; color: #fff; padding: 8px 0; white-space: nowrap; position: relative; display: flex; align-items: center; }
+        .marquee-content { display: inline-block; font-size: 13px; font-weight: 400; letter-spacing: 1px; padding-left: 100%; animation: scrollBanner 20s linear infinite; }
+        .highlight-text { color: #00d2ff; font-weight: 600; }
+        @keyframes scrollBanner { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+        
+        /* Header */
+        header { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid rgba(0,0,0,0.05); flex-wrap: wrap; gap: 15px; }
+        .logo { font-size: 24px; font-weight: 700; letter-spacing: -0.5px; }
+        .search-box { flex: 1; max-width: 400px; margin: 0 auto; }
+        .search-box input { width: 100%; padding: 10px 20px; border-radius: 20px; border: 1px solid #e0e0e0; background: #f9f9f9; outline: none; font-size: 14px; transition: 0.3s; }
+        .search-box input:focus { border-color: #111; background: #fff; }
+        .nav-links { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; justify-content: center; }
+        .nav-links a { font-size: 14px; font-weight: 500; color: #555; transition: 0.3s; }
+        .nav-links a:hover { color: #111; }
+        .cart-badge { background: #111; color: #fff; padding: 2px 8px; border-radius: 12px; font-size: 12px; font-weight: 600; margin-left: 5px; }
+        @media (max-width: 768px) { header { flex-direction: column; text-align: center; padding: 15px 20px; } .search-box { order: 2; width: 100%; max-width: 100%; margin: 10px 0; } .nav-links { order: 3; width: 100%; gap: 15px; justify-content: center; margin-top: 5px; } }
+        
+        /* Main Content */
+        main { flex: 1; }
+        .page-container { max-width: 800px; margin: 60px auto; padding: 0 20px; display: flex; justify-content: center; align-items: center; }
+        .content-box { background: #fff; padding: 40px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.03); border: 1px solid #f0f0f0; width: 100%; text-align: center; }
+        .content-box h2 { font-size: 28px; margin-bottom: 20px; color: #111; }
+        .content-box p { font-size: 15px; color: #555; line-height: 1.8; margin-bottom: 15px; }
+        
+        /* Footer */
+        footer { text-align: center; padding: 30px 20px; background: #fff; color: #777; font-size: 13px; border-top: 1px solid #eaeaea; width: 100%; }
+        .credit { display: block; margin-top: 8px; color: #111; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <div class="marquee-container">
+        <div class="marquee-content">
+            ⚡ Welcome to Nowfal EFX — Premium Store | <span class="highlight-text">This website maded from skedz.dev</span> ⚡
+        </div>
+    </div>
+
+    <header>
+        <a href="index.html" class="logo">NOWFAL EFX</a>
+        <div class="search-box">
+            <input type="text" id="search-input" placeholder="Search products...">
+        </div>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="webdetails.html">Developer</a>
+            <a href="contact.html">Contact</a>
+            <a href="index.html">Cart <span class="cart-badge">0</span></a>
+        </nav>
+    </header>
+
+    <main class="page-container">
+        <div class="content-box">
+            <h2>About Nowfal EFX</h2>
+            <p>Welcome to Nowfal EFX. We are dedicated to providing the highest quality products with an unmatched premium shopping experience.</p>
+            <p>Curated for excellence, our platform ensures seamless browsing, secure ordering, and top-tier customer satisfaction. Experience the new standard of e-commerce.</p>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Nowfal EFX. All Rights Reserved.</p>
+        <span class="credit">This website maded from skedz.dev</span>
+    </footer>
+</body>
+</html>
